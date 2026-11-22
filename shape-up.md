@@ -117,3 +117,58 @@ Shape Up (37signals), free online:
 - [Risks and Rabbit Holes](https://basecamp.com/shapeup/1.4-chapter-05)
 - [Write the Pitch](https://basecamp.com/shapeup/1.5-chapter-06)
 - [Hand Over Responsibility (the build team's autonomy)](https://basecamp.com/shapeup/3.1-chapter-10)
+
+---
+
+## How I write an initiative (updated: Metrics)
+
+> **Provenance:** Matt's words, transferred verbatim from his own note "Writing an initiative in "Shape Up" format (updated: Metrics)", dated November 16, 2026. Only link wrappers were cleaned. It is his newer, shorter statement of the pitch format above and adds the Metrics section; where the two differ, this one is later.
+
+When writing up an initiative to take on (including product features) the format that most resonates with me is from [Shape Up](https://basecamp.com/shapeup). Here's how I write mine:
+
+### Objective
+
+- A verb phrase for the outcome, not the feature
+- "Stop duplicate physician payouts" rather than "Build a payout dedup screen."
+
+### Problem / Opportunity
+
+- What's broken or possible today? What makes this worth betting on?
+- "A single specific story that shows why the status quo doesn't work."
+- Source material: [Write the Pitch](https://basecamp.com/shapeup/1.5-chapter-06)
+
+### Work Appetite
+
+- A cap on the bet, rather than an estimate. Fixed time, variable scope.
+- It's a question of "how much is this worth?" instead of "how long will it take?"
+- Source material: [Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03)
+
+### Possible Solutions
+
+- Context on what's already being thought of for this. This shouldn't constrain the final version of what is built, but it also doesn't force the reader to envision this from a blank slate either. Prototypes or low-fidelity sketches are great if it's visual.
+- "Wireframes are too concrete, words are too abstract."
+- Source material: [Find the Elements](https://basecamp.com/shapeup/1.3-chapter-04)
+
+### Possible "Gotchas"
+
+- "Part of a project that is too unknown, complex, or open-ended to bet on."
+- What could someone lose a ~week to in this?
+- Source material: [Risks and Rabbit Holes](https://basecamp.com/shapeup/1.4-chapter-05)
+
+### No-Gos
+
+- Things that are decidedly out of scope or that we won't do.
+- Source material: [Declare out of bounds](https://basecamp.com/shapeup/1.4-chapter-05)
+
+### Metrics
+
+- *Signal:* the one or two things that should change if this works.
+- *Baseline:* include either: today's number, "unknown" (we'll measure the first few weeks), or "new" (nothing to compare against).
+- *Tracking:* name from the details below
+    - *Behavior goes in Mixpanel:* what people do in the product, like opening a tab, starting an order, or dropping off at step 2. It shows trends and drop-off, so a few missed events don't matter. (can't include PHI)
+    - *Transactions come from the app's database:* records that must be exact, like orders, payments, and results. Mixpanel can silently miss events, these records often carry PHI, and a second copy ends up disagreeing with the first.
+    - A click count only shows someone pressed a button, not that the bet worked. Pair it with a database count.
+
+### Open Questions
+
+- (Just list open questions)
