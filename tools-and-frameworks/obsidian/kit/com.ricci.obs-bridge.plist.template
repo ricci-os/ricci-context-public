@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- obs-bridge (2026-12-13, Matt's yes): http://127.0.0.1:8788/open?vault=…&path=… opens the note in Obsidian on
+       this Mac, because Terminal.app and the Remote Control page won't click through obsidian:// links. Chat links
+       come from `obs-open --chat`. 127.0.0.1 only; opens only files inside a registered vault.
+       Tracked copy: ~/ricci-os/config/launchd/; install = cp to ~/Library/LaunchAgents/ +
+       launchctl bootstrap gui/$(id -u) <path>. Check: curl -s http://127.0.0.1:8788/health -->
+  <key>Label</key><string>com.ricci.obs-bridge</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>__HOME__/ricci-os/bin/obs-bridge.py</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key><string>__HOME__</string>
+  </dict>
+  <key>StandardOutPath</key><string>__HOME__/ricci-os/logs/obs-bridge.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/ricci-os/logs/obs-bridge.log</string>
+</dict>
+</plist>

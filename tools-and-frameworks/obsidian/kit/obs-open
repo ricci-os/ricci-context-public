@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""obs-open — open a note in Obsidian on this Mac, and/or print a clickable link to it.
+
+  obs-open <path>...            open each note in Obsidian (new tab) AND print its chat link (the "both" default)
+  obs-open --chat <path>...     print the chat link only: [Label](http://127.0.0.1:8788/open?…); opens nothing
+  obs-open --md <path>...       print [Label](obsidian://…) only, for links inside notes (cross-vault) and task cards
+  obs-open --print <path>...    print the bare obsidian:// URI only
+  obs-open --label "Text" …     label for the link (default: the note name; `README - X` → X, a bare README → its folder)
+  obs-open --vault NAME <rel>   path relative to the named vault's root
+
+Why two kinds of link (Matt tested 2026-12-13): Terminal.app and the Claude Code Remote Control page won't click
+through obsidian://, but they do make http links clickable. obs-bridge.py (launchd com.ricci.obs-bridge,
+127.0.0.1:8788) turns the http link into "open in Obsidian" on this Mac. Inside Obsidian, obsidian:// works natively.
+
+A path may be absolute, ~-relative, or relative to a vault root (tried in every registered vault). The vault is
+worked out from Obsidian's own registry (~/Library/Application Support/obsidian/obsidian.json); a vault's name is
+its folder's basename.
+
+Exit codes: 0 ok · 1 file not found · 2 outside every registered vault / unknown vault · 3 `open` failed.
+Rules: https://github.com/ricci-os/ricci-context-public/tree/main/tools-and-frameworks/obsidian
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import urllib.parse
+
+REGISTRY = os.path.expanduser("~/Library/Application Support/obsidian/obsidian.json")
+
+
+def vaults():
+    try:
+        data = json.load(open(REGISTRY, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        sys.exit(f"obs-open: cannot read Obsidian's vault registry {REGISTRY}: {e}")
+    out = []
+    for v in data.get("vaults", {}).values():
+        root = os.path.realpath(v["path"])
+        out.append((os.path.basename(root), root))
+    return sorted(out, key=lambda nr: len(nr[1]), reverse=True)  # longest root first
+
+
+def with_md(full):
+    """The file as given, or with .md appended when the caller left it off."""
+    if os.path.isfile(full):
+        return full
+    if not full.endswith(".md") and os.path.isfile(full + ".md"):
+        return full + ".md"
+    return None
+
+
+def resolve(arg, vault_name, vlist):
+    """→ (vault name, path relative to that vault's root). Exits 1 or 2 on failure."""
+    if vault_name:
+        roots = [r for n, r in vlist if n == vault_name]
+        if not roots:
+            print(f"obs-open: no Obsidian vault named {vault_name!r} (have: {', '.join(n for n, _ in vlist)})",
+                  file=sys.stderr)
+            sys.exit(2)
+        full = with_md(os.path.join(roots[0], arg))
+        if not full:
+            print(f"obs-open: not found in {vault_name}: {arg}", file=sys.stderr)
+            sys.exit(1)
+        return vault_name, os.path.relpath(full, roots[0])
+
+    expanded = os.path.expanduser(arg)
+    if os.path.isabs(expanded) or os.path.exists(expanded) or os.path.exists(expanded + ".md"):
+        full = with_md(os.path.realpath(expanded))
+        if not full:
+            print(f"obs-open: file not found: {arg}", file=sys.stderr)
+            sys.exit(1)
+        for name, root in vlist:
+            if full.startswith(root + os.sep):
+                return name, os.path.relpath(full, root)
+        print(f"obs-open: not inside any Obsidian vault on this Mac: {arg}", file=sys.stderr)
+        sys.exit(2)
+
+    hits = [(n, r, f) for n, r in vlist if (f := with_md(os.path.join(r, arg)))]
+    if not hits:
+        print(f"obs-open: not found in any vault: {arg}", file=sys.stderr)
+        sys.exit(1)
+    if len(hits) > 1:
+        print(f"obs-open: {arg} exists in more than one vault ({', '.join(h[0] for h in hits)}); pass --vault",
+              file=sys.stderr)
+        sys.exit(2)
+    n, r, f = hits[0]
+    return n, os.path.relpath(f, r)
+
+
+def uri(name, rel):
+    # paneType=tab: open in a NEW tab. Without it Obsidian replaces whatever tab Matt has open (he hit this
+    # 2026-12-13: "It keeps overwriting the open tab"). Applies to every link we make: chat, notes, Todoist.
+    target = rel[:-3] if rel.endswith(".md") else rel
+    return ("obsidian://open?vault=" + urllib.parse.quote(name, safe="")
+            + "&file=" + urllib.parse.quote(target, safe="") + "&paneType=tab")
+
+
+def default_label(name, rel):
+    stem = os.path.splitext(os.path.basename(rel))[0]
+    if stem.lower().startswith("readme - "):
+        return stem[len("readme - "):]
+    if stem.lower() == "readme":
+        return os.path.basename(os.path.dirname(rel)) or f"{name} README"
+    return stem.lstrip("-_ ") or stem
+
+
+BRIDGE = "http://127.0.0.1:8788/open?"
+
+
+def chat_link(label, name, rel):
+    # Markdown form: Matt 2026-12-13 tested bare and markdown http links; both click through, markdown reads better.
+    return md_link(label, BRIDGE + urllib.parse.urlencode({"vault": name, "path": rel}, quote_via=urllib.parse.quote))
+
+
+def md_link(label, link):
+    return "[" + label.replace("[", "\\[").replace("]", "\\]") + "](" + link + ")"
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="obs-open", description=__doc__.split("\n\n")[0])
+    ap.add_argument("paths", nargs="+")
+    ap.add_argument("--vault", help="vault name; paths are relative to its root")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--md", action="store_true", help="print a markdown link only; open nothing")
+    mode.add_argument("--print", dest="raw", action="store_true", help="print the bare URI only; open nothing")
+    mode.add_argument("--chat", action="store_true", help="print the http chat link only; open nothing")
+    ap.add_argument("--label", help="link label (single path only)")
+    a = ap.parse_args()
+    if a.label and len(a.paths) > 1:
+        ap.error("--label takes one path")
+
+    vlist = vaults()
+    rc = 0
+    for p in a.paths:
+        name, rel = resolve(p, a.vault, vlist)
+        link = uri(name, rel)
+        if a.raw:
+            print(link)
+            continue
+        label = a.label or default_label(name, rel)
+        if a.md:
+            print(md_link(label, link))
+            continue
+        print(chat_link(label, name, rel))
+        if not a.chat:
+            if subprocess.run(["open", link]).returncode != 0:
+                print(f"obs-open: `open` failed for {link}", file=sys.stderr)
+                rc = 3
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
