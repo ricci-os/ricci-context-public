@@ -27,6 +27,7 @@ Matt-authored content is available under CC BY 4.0. Scripts, hooks, and schemas 
 - [Working with Matt](working-with-matt.md)
 - [Matt's Manager Tools MTDISC profile](mtdisc.md)
 - [Product principles](principles/product.md)
+- [How I respond to a product initiative someone brings me](principles/product-initiative-intake.md)
 - [Communication principles](principles/communication.md)
 - [AI principles](principles/ai.md)
 - [Shape Up](shape-up.md)
