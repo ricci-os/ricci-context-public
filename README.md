@@ -35,6 +35,7 @@ Matt-authored content is available under CC BY 4.0. Scripts, hooks, and schemas 
 - [Chart storytelling rules](tools-and-frameworks/chart-storytelling-rules.md)
 - [Company brain: data-ladder rules](tools-and-frameworks/company-brain-data-ladder-rules.md)
 - [Obsidian: harness rules, settings and setup kit](tools-and-frameworks/obsidian/README.md)
+- [Weekly spare-token protocol for Claude Code (blank template)](tools-and-frameworks/weekly-spare-token-protocol/README.md)
 - [Top-tier books](sources/books/README.md)
 - [Podcasts to retain](sources/podcasts/README.md)
 - [Agent context](agent-context/context.md)

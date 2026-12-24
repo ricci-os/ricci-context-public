@@ -13,6 +13,7 @@ This section is an index. Descriptions are intentionally not filled with assista
 | Chart storytelling | [Instagram reel by @levifikri.io](https://www.instagram.com/reel/Dd_zVLNI5-k/) | [Harness rules for agents](chart-storytelling-rules.md) — agents apply these as enforceable rules when designing charts, dashboards, or data slides. |
 | Company brain: data ladder | [Lenny's: Build your own company brain](https://www.lennysnewsletter.com/p/build-your-own-company-brain-the) | [Harness rules for agents](company-brain-data-ladder-rules.md) — Matt's verbatim recollection plus enforceable rules for how agents reach company data (orientation → production reports → golden tables → wild west). |
 | Obsidian (notes, links, opening) | [Obsidian](https://obsidian.md) | [Harness rules, Matt's settings and the setup kit](obsidian/README.md) — agents link and open notes the way Matt reads them; the kit sets up a new Mac. |
+| Weekly spare-token protocol | [Claude Code](https://code.claude.com/docs) | [Blank template](weekly-spare-token-protocol/README.md), AI-drafted and not Matt's prose: an agent fills it in for the machine it runs on. |
 
 ## Boundary
 
