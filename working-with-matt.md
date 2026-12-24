@@ -1,6 +1,6 @@
 # Working with Matt
 
-> **Provenance:** The words below are copied verbatim from Matt's *Instruction Manual for Matt Ricci* and the bonus section of his published *Matt's Product Principles*. Employer-specific procedures, schedules, and private contact details are intentionally omitted. This note adds only headings, source labels, this provenance statement, and the one-line factual MTDISC result under "High D / High I" (sourced in [mtdisc.md](mtdisc.md)).
+> **Provenance:** The words below are copied verbatim from Matt's *Instruction Manual for Matt Ricci* and the bonus section of his published *Matt's Product Principles*. "Humans like links" is copied verbatim from Matt's message to his agent on December 24, 2026. Employer-specific procedures, schedules, and private contact details are intentionally omitted. This note adds only headings, source labels, this provenance statement, and the one-line factual MTDISC result under "High D / High I" (sourced in [mtdisc.md](mtdisc.md)).
 
 ## High D / High I
 
@@ -32,6 +32,12 @@ To send your thoughts as one message: `Shift+Enter` (or Mac `Shift+Return`) will
 ## No, I don't want to hop on a quick call ([every word of this article is perfect](https://medium.com/@duncanbizley/no-i-dont-want-to-hop-on-a-quick-call-c9c4a4b3bdcf))
 
 And borderline contradictory: **just call me** instead of setting up a 15-30min meeting with me on a future day ([source](https://www.lennysnewsletter.com/p/how-to-be-more-productive), and [the whole episode](https://www.youtube.com/watch?v=6nLAQuXXmZU&list=PLwo5Hcps5IkBBAv1-_HPOMvC4Rn1p8lsQ) is excellent)
+
+## Humans like links
+
+> When you talk about cards maybe give me the links to the cards. This probably would help things go more smoothly please. Instead of me saying, "Wait what is this thing?" I could just click the link and see it and maybe even just dismiss it on the spot, right? Wire that into your instructions please: a policy that humans like links.
+
+**For agents (editorial, not Matt's words):** whenever you mention something Matt can open, such as a task, ticket, doc, message, email or calendar event, put its link on its name right there. If there is no link, say where it lives.
 
 ## Clarity is kindness
 
