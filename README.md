@@ -30,6 +30,7 @@ Matt-authored content is available under CC BY 4.0. Scripts, hooks, and schemas 
 - [How I respond to a product initiative someone brings me](principles/product-initiative-intake.md)
 - [Communication principles](principles/communication.md)
 - [AI principles](principles/ai.md)
+- [Convictions](principles/convictions.md)
 - [Shape Up](shape-up.md)
 - [Tools and frameworks](tools-and-frameworks/README.md)
 - [Chart storytelling rules](tools-and-frameworks/chart-storytelling-rules.md)

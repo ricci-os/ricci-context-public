@@ -8,10 +8,11 @@ This file is an index and a usage contract. It is deliberately **not** a synthes
 2. [Product principles](../principles/product.md)
 3. [Communication principles](../principles/communication.md)
 4. [AI principles](../principles/ai.md)
-5. [Shape Up](../shape-up.md)
-6. [Tools and frameworks](../tools-and-frameworks/README.md)
-7. [Top-tier books](../sources/books/README.md)
-8. [Podcasts to retain](../sources/podcasts/README.md)
+5. [Convictions](../principles/convictions.md)
+6. [Shape Up](../shape-up.md)
+7. [Tools and frameworks](../tools-and-frameworks/README.md)
+8. [Top-tier books](../sources/books/README.md)
+9. [Podcasts to retain](../sources/podcasts/README.md)
 
 ## Usage contract
 
