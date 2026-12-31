@@ -1,16 +1,8 @@
 # Eval skills for coding agents (toolkit entry)
 
-> **Editorial scaffolding:** everything below the verbatim section is a usage note written for an agent or
+> **Editorial scaffolding:** this page is a usage note written for an agent or
 > collaborator on any machine where Matt works. It is not Matt-authored doctrine. The skills themselves are
 > third-party work, linked and attributed, not reproduced here.
-
-## Verbatim (Matt Ricci)
-
-> *"I know evals are the future, it should be in my toolkit."*
-
-**Provenance:** Matt Ricci, Grok Bot chat, 2026-12-31.
-
----
 
 ## What it is
 
