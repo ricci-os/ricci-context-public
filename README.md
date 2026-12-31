@@ -41,6 +41,7 @@ Matt-authored content is available under CC BY 4.0. Scripts, hooks, and schemas 
 - [Podcasts to retain](sources/podcasts/README.md)
 - [Agent context](agent-context/context.md)
 - [The model-drop ledger (pattern + work bootstrap)](evals/model-drop-ledger.md)
+- [Eval skills for coding agents (toolkit)](evals/eval-skills-toolkit.md)
 
 ## What belongs here
 

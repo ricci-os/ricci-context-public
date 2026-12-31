@@ -20,3 +20,4 @@ responses, and the principle boundaries being tested.
 ## Patterns
 
 - [The model-drop ledger](model-drop-ledger.md): one inventory used as QA sweep, unlock test and benchmark on every new model, with a can't-yet register and standing reviews. Verbatim intent plus editorial scaffolding and a bootstrap prompt for a new machine.
+- [Eval skills for coding agents](eval-skills-toolkit.md): Hamel Husain and Shreya Shankar's evals-skills (error-discovery, write-judge-prompt, validate-evaluator) as a standing toolkit entry, with install and first-use steps.
